@@ -83,8 +83,9 @@ __setup_phases() {
         eval "$(typeset -f genericBuild | grep "phases=")"
     fi
 
-    # ...but it's just a string, so we need to turn it into a proper bash array
-    read -ra phases_arr < <(echo "${phases:?}")
+    # ...but in some/old versions of nixpkgs, it's just a string,
+    # so we need to turn it into a proper bash array
+    read -ra phases_arr < <(echo "${phases[@]:?}") # the [@] syntax here works whether it's a string or array
 }
 
 __setup_utils() {
